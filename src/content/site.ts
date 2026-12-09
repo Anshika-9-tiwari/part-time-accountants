@@ -164,11 +164,11 @@ export const site = {
     { value: 60, prefix: "Up to ", suffix: "%", label: "Cost savings", isSample: true }, // TODO: replace with real value
   ],
   social: [
-    { platform: "linkedin", label: "LinkedIn", href: "[LINKEDIN URL]" }, // TODO: replace
-    { platform: "facebook", label: "Facebook", href: "[FACEBOOK URL]" }, // TODO: replace
-    { platform: "instagram", label: "Instagram", href: "[INSTAGRAM URL]" }, // TODO: replace
-    { platform: "x", label: "X", href: "[X URL]" }, // TODO: replace
-    { platform: "youtube", label: "YouTube", href: "[YOUTUBE URL]" }, // TODO: replace
+    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/" }, // TODO: replace 
+    { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/" }, // TODO: replace
+    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" }, // TODO: replace
+    { platform: "x", label: "X", href: "https://x.com/" }, // TODO: replace
+    { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/" }, // TODO: replace
   ] satisfies readonly {
     platform: SocialPlatform;
     label: string;

@@ -41,7 +41,7 @@ export function Footer() {
   return (
     <footer data-theme="branddark" className="border-t border-base-300 bg-base-100 text-base-content">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-6 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-8 border-b border-base-300 pb-10 md:grid-cols-2">
+        <div className="grid items-start gap-8 border-b border-gray-700 pb-10 md:grid-cols-2">
           <div>
             <Link href={routes.home} className="font-display text-xl font-bold">
               {displayBrand}
@@ -55,7 +55,7 @@ export function Footer() {
 
                   return (
                     <li key={platform}>
-                      <a href={href} className="btn btn-outline btn-sm btn-circle" aria-label={label}>
+                      <a href={href} className="btn btn-outline btn-sm btn-circle border border-gray-500" aria-label={label}>
                         <Icon size={15} aria-hidden="true" />
                       </a>
                     </li>
@@ -75,17 +75,17 @@ export function Footer() {
               aria-describedby="newsletter-status"
               className="mt-3 flex flex-wrap items-end gap-2"
             >
-              <label className="grid min-w-0 flex-1 basis-48 gap-1 text-sm">
+              <label className="grid min-w-0 flex-1 basis-48 gap-2 text-sm">
                 Email address
                 <input
                   type="email"
                   name="email"
-                  className="input w-full"
+                  className="input w-full border border-white/20 p-3"
                   autoComplete="email"
                   disabled
                 />
               </label>
-              <button type="submit" className="btn btn-primary" disabled>
+              <button type="submit" className="btn btn-primary border border-white/20" disabled>
                 Subscribe
               </button>
             </form>

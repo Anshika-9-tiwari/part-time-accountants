@@ -13,7 +13,7 @@ export function CtaBand({
   description = `Start with ${site.trial.freeHours} free hours within ${site.trial.durationDays} days. Choose a task, review the work, and decide whether you want to continue.`,
 }: CtaBandProps) {
   return (
-    <section data-theme="branddark" className="hero-grid bg-base-100 text-base-content">
+    <section data-theme="branddark" className="hero-grid bg-base-100 text-base-content border-b border-base-300">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_auto] lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
