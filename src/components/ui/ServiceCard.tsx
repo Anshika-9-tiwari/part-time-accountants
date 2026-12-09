@@ -22,14 +22,11 @@ const icons = {
   BarChart3,
   BookOpen,
   CalendarCheck,
-  ClipboardList,
   FileCheck,
   FileText,
   History,
-  Landmark,
   Receipt,
   Settings,
-  TrendingUp,
   Users,
 } satisfies Record<ServiceIcon, LucideIcon>;
 

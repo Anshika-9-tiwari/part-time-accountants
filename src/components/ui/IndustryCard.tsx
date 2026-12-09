@@ -19,18 +19,10 @@ import type { Industry, IndustryIcon } from "@/content/industries";
 import { industryHref } from "@/content/navigation";
 
 const icons = {
-  Briefcase,
-  Building2,
-  Calculator,
-  Factory,
-  HardHat,
-  HeartHandshake,
-  Laptop,
-  ShoppingCart,
-  Stethoscope,
-  Store,
-  Truck,
-  Utensils,
+    Briefcase,
+    Calculator,
+    Factory,
+    HardHat,
 } satisfies Record<IndustryIcon, LucideIcon>;
 
 export function IndustryCard({
