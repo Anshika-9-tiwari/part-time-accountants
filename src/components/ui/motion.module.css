@@ -1,0 +1,45 @@
+@property --pta-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.count {
+  counter-reset: pta-stat var(--pta-count);
+}
+
+.count::after {
+  content: counter(pta-stat);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-revealed="true"] {
+    animation: reveal-in 450ms ease-out both;
+  }
+
+  .reveal[data-revealed="true"] .count {
+    animation: count-up 850ms ease-out both;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-up {
+  from {
+    --pta-count: 0;
+  }
+
+  to {
+    --pta-count: var(--pta-target);
+  }
+}

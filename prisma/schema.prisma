@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CLOSED
+  SPAM
+}
+
+enum Country {
+  US
+  UK
+  AU
+  CA
+  OTHER
+}
+
+enum ClientType {
+  BUSINESS
+  ACCOUNTING_FIRM
+}
+
+enum ContactTopic {
+  SALES
+  SUPPORT
+  PARTNERSHIP
+  OTHER
+}
+
+enum Engagement {
+  PAYG
+  STARTER
+  GROWTH
+  DEDICATED
+  TEAM
+  UNSURE
+}
+
+model ContactMessage {
+  id         String       @id @default(cuid())
+  createdAt  DateTime     @default(now())
+  status     LeadStatus   @default(NEW)
+  sourcePage String
+  name       String
+  email      String
+  phone      String?
+  company    String?
+  country    Country
+  topic      ContactTopic
+  message    String
+  consent    Boolean
+
+  @@index([email, createdAt])
+}
+
+model HireRequest {
+  id              String      @id @default(cuid())
+  createdAt       DateTime    @default(now())
+  status          LeadStatus  @default(NEW)
+  sourcePage      String
+  fullName        String
+  email           String
+  phone           String
+  company         String
+  website         String?
+  country         Country
+  clientType      ClientType
+  industry        String
+  companySize     String
+  role            String
+  experienceLevel String
+  services        String[]
+  software        String[]
+  engagement      Engagement
+  hoursPerWeek    Int?
+  timeZone        String
+  startWhen       String
+  budget          String?
+  notes           String?
+  contactMethod   String
+  consent         Boolean
+
+  @@index([email, createdAt])
+}
+
+model FreeTrialRequest {
+  id                  String     @id @default(cuid())
+  createdAt           DateTime   @default(now())
+  status              LeadStatus @default(NEW)
+  sourcePage          String
+  fullName            String
+  workEmail           String
+  phone               String
+  company             String
+  website             String?
+  country             Country
+  clientType          ClientType
+  industry            String
+  accountingSoftware  String
+  servicesToTry       String[]
+  monthlyTransactions String
+  preferredStart      DateTime?  @db.Date
+  timeZone            String
+  notes               String?
+  agreedToTerms       Boolean
+
+  @@index([workEmail, createdAt])
+}
+
+model NewsletterSubscriber {
+  id         String     @id @default(cuid())
+  createdAt  DateTime   @default(now())
+  status     LeadStatus @default(NEW)
+  sourcePage String
+  email      String     @unique
+}

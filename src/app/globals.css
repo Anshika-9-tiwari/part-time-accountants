@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "brandlight";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f7f5;
+  --color-base-300: #dfe8e3;
+  --color-base-content: #0a0f0d;
+  --color-primary: #047857;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0a0f0d;
+  --color-secondary-content: #ffffff;
+  --color-accent: #a3e635;
+  --color-accent-content: #0a0f0d;
+  --color-neutral: #0a0f0d;
+  --color-neutral-content: #e8f1ec;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #1f1300;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "branddark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #0a0f0d;
+  --color-base-200: #101815;
+  --color-base-300: #1b2622;
+  --color-base-content: #e8f1ec;
+  --color-primary: #34d399;
+  --color-primary-content: #03120c;
+  --color-secondary: #ffffff;
+  --color-secondary-content: #0a0f0d;
+  --color-accent: #bef264;
+  --color-accent-content: #0a0f0d;
+  --color-neutral: #050807;
+  --color-neutral-content: #e8f1ec;
+  --color-info: #38bdf8;
+  --color-info-content: #04121a;
+  --color-success: #4ade80;
+  --color-success-content: #03140a;
+  --color-warning: #fbbf24;
+  --color-warning-content: #1a1200;
+  --color-error: #f87171;
+  --color-error-content: #1c0505;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@custom-variant dark (&:where([data-theme=branddark], [data-theme=branddark] *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+}
+
+@utility hero-grid {
+  background-image:
+    radial-gradient(
+      ellipse at 80% 0%,
+      color-mix(in oklab, var(--color-primary) 18%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(to right, var(--color-base-300) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-base-300) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
