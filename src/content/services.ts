@@ -131,6 +131,7 @@ export const services: readonly Service[] = [
       UK: "Apply your approved VAT codes and retain source records for review.",
       AU: "Map transactions to approved GST codes and maintain BAS support schedules.",
       CA: "Track approved GST/HST and provincial sales tax codes where applicable.",
+      NZ: "Apply your approved GST codes and maintain supporting records for review.",
     },
     startingPrice: {
       amount: roleHourlyRatesUsd.bookkeeper,
@@ -213,6 +214,7 @@ export const services: readonly Service[] = [
       UK: "Track supplier invoice evidence and approved VAT treatment for review.",
       AU: "Record supplier tax invoice evidence and GST exceptions.",
       CA: "Track supplier invoice support and applicable sales tax coding.",
+      NZ: "Maintain supplier invoice evidence and approved GST treatment for review.",
     },
     startingPrice: {
       amount: roleHourlyRatesUsd["ap-ar-specialist"],
@@ -293,6 +295,7 @@ export const services: readonly Service[] = [
       UK: "Check invoice records against your approved VAT invoicing procedures.",
       AU: "Track GST coding and exceptions on customer invoice data.",
       CA: "Separate approved federal and provincial tax amounts where relevant.",
+      NZ: "Apply your approved GST codes and maintain supporting records for review.",
     },
     startingPrice: {
       amount: roleHourlyRatesUsd["ap-ar-specialist"],
@@ -386,13 +389,14 @@ export const services: readonly Service[] = [
       UK: "Support PAYE and RTI workflows using approved payroll data.",
       AU: "Prepare Single Touch Payroll and superannuation support schedules.",
       CA: "Organize payroll remittance records and T4 and T4A support.",
+      NZ: "Prepare payroll schedules supporting PAYE and KiwiSaver review.",
     },
     startingPrice: {
       amount: addOns[3].usd,
       currency: "USD",
       unit: addOns[3].unit,
       from: addOns[3].from,
-    },
+    }, 
     faqs: [
       {
         question: "Who approves and releases payroll?",
@@ -472,6 +476,7 @@ export const services: readonly Service[] = [
       UK: "Organize year-end schedules for your FRS 102 or FRS 105 review.",
       AU: "Prepare account reconciliations and support schedules for your Australian reviewer.",
       CA: "Provide year-end workpapers in the format your Canadian accounting team uses.",
+      NZ: "Apply your approved GST codes and maintain supporting records for review.",
     },
     startingPrice: {
       amount: roleHourlyRatesUsd["senior-accountant"],
@@ -565,6 +570,7 @@ export const services: readonly Service[] = [
       UK: "Prepare management accounts in the format your UK finance team uses.",
       AU: "Report by business unit or location when your ledger captures those dimensions.",
       CA: "Build CAD-based reporting and document currency assumptions where needed.",
+      NZ: "Prepare management accounts in the format your New Zealand finance team uses.",
     },
     startingPrice: {
       amount: roleHourlyRatesUsd["financial-analyst"],
@@ -657,6 +663,7 @@ export const services: readonly Service[] = [
       UK: "Organize workpapers for CT600 and Self Assessment review.",
       AU: "Prepare company, trust, and SMSF workpapers for your reviewer.",
       CA: "Prepare supporting schedules for T1 and T2 review.",
+      NZ: "Prepare workpapers for GST and income tax review.",
     },
     startingPrice: {
       amount: addOns[1].usd,
@@ -758,6 +765,7 @@ export const services: readonly Service[] = [
       UK: "Flag corrections that may affect previously reviewed VAT periods.",
       AU: "Identify historical GST coding issues for your BAS reviewer.",
       CA: "Document corrections that may affect GST/HST or provincial tax schedules.",
+      NZ: "Prepare reconciliations and corrections for your GST and income tax reviewer.",
     },
     startingPrice: {
       amount: addOns[0].usd,
@@ -857,6 +865,7 @@ export const services: readonly Service[] = [
       UK: "Check VAT code mappings with your reviewer before import.",
       AU: "Confirm GST code mappings and opening tax balance treatment before cutover.",
       CA: "Validate GST/HST and provincial tax mappings under your approved setup.",
+      NZ: "Confirm GST code mappings and opening tax balance treatment before cutover.",
     },
     startingPrice: {
       amount: addOns[5].usd,
