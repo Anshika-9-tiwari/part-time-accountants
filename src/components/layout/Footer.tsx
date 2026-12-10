@@ -80,12 +80,12 @@ export function Footer() {
                 <input
                   type="email"
                   name="email"
-                  className="input w-full border border-white/20 p-3"
+                  className="input w-full border border-white/25 p-3"
                   autoComplete="email"
                   disabled
                 />
               </label>
-              <button type="submit" className="btn btn-primary border border-white/20" disabled>
+              <button type="submit" className="btn btn-primary border border-white/25" disabled>
                 Subscribe
               </button>
             </form>

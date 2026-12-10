@@ -1,5 +1,5 @@
-export type MarketCode = "US" | "UK" | "AU" | "CA";
-export type CurrencyCode = "USD" | "GBP" | "AUD" | "CAD";
+export type MarketCode = "US" | "UK" | "AU" | "CA" | "NZ";
+export type CurrencyCode = "USD" | "GBP" | "AUD" | "CAD" | "NZD";
 export type SocialPlatform =
   | "linkedin"
   | "facebook"
@@ -22,7 +22,7 @@ export const markets: readonly Market[] = [
     name: "USA",
     currency: "USD",
     timeZones: "ET, CT, and PT",
-    phone: "[+1 000 000 0000]", // TODO: replace
+    phone: "+1 276 555 0199", // TODO: replace
     knowledge: [
       "Bookkeeping using US GAAP policies supplied by your finance team.",
       "Multi-state sales tax schedules and 1099 preparation support.",
@@ -31,11 +31,35 @@ export const markets: readonly Market[] = [
     ],
   },
   {
+    code: "CA",
+    name: "Canada",
+    currency: "CAD",
+    timeZones: "Client's Canadian time zone",
+    phone: "+1 276 555 0199", // TODO: replace
+    knowledge: [
+      "GST/HST and PST/QST return preparation support.",
+      "Payroll remittance schedules and T4 and T4A preparation support.",
+      "T2 and T1 workpapers for your review.",
+    ],
+  },
+  {
+    code: "NZ",
+    name: "New Zealand",
+    currency: "NZD",
+    timeZones: "Client's New Zealand time zone",
+    phone: "+1 276 555 0199", // TODO: replace
+    knowledge: [
+      "GST/HST and PST/QST return preparation support.",
+      "Payroll remittance schedules and T4 and T4A preparation support.",
+      "T2 and T1 workpapers for your review.",
+    ],
+  },
+  {
     code: "UK",
     name: "UK",
     currency: "GBP",
     timeZones: "GMT and BST",
-    phone: "[+44 00 0000 0000]", // TODO: replace
+    phone: "+44 244 555 0199", 
     knowledge: [
       "VAT return preparation support for Making Tax Digital.",
       "PAYE, RTI, and CIS reconciliation support.",
@@ -48,23 +72,11 @@ export const markets: readonly Market[] = [
     name: "Australia",
     currency: "AUD",
     timeZones: "AEST and AEDT",
-    phone: "[+61 0 0000 0000]", // TODO: replace
+    phone: "+61 2 5555 0199", // TODO: replace
     knowledge: [
       "BAS and IAS workpapers and GST reconciliation.",
       "Single Touch Payroll and superannuation support.",
       "Company, trust, and SMSF workpapers for your review.",
-    ],
-  },
-  {
-    code: "CA",
-    name: "Canada",
-    currency: "CAD",
-    timeZones: "Client's Canadian time zone",
-    phone: "[+1 000 000 0000]", // TODO: replace
-    knowledge: [
-      "GST/HST and PST/QST return preparation support.",
-      "Payroll remittance schedules and T4 and T4A preparation support.",
-      "T2 and T1 workpapers for your review.",
     ],
   },
 ];
@@ -159,7 +171,7 @@ export const site = {
   stats: [
     { value: 150, suffix: "+", label: "Clients", isSample: true }, // TODO: replace with real value
     { value: 60, suffix: "+", label: "Accountants", isSample: true }, // TODO: replace with real value
-    { value: 4, label: "Countries", isSample: true }, // TODO: replace with real value
+    { value: 5, label: "Countries", isSample: true }, // TODO: replace with real value
     { value: 96, suffix: "%", label: "Client retention", isSample: true }, // TODO: replace with real value
     { value: 60, prefix: "Up to ", suffix: "%", label: "Cost savings", isSample: true }, // TODO: replace with real value
   ],

@@ -94,8 +94,8 @@
       ellipse at 80% 0%,
       color-mix(in oklab, var(--color-primary) 18%, transparent),
       transparent 65%
-    ),
-    linear-gradient(to right, var(--color-base-300) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-base-300) 1px, transparent 1px);
+    ), 
+    linear-gradient(to right, var(--color-base-200) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, var(--color-base-200) 0.5px, transparent 0.5px);
   background-size: auto, 40px 40px, 40px 40px;
 }
