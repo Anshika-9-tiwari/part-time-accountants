@@ -2,16 +2,16 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { ctaLinks, routes } from "@/content/navigation";
 import {
-  currencyInfo,
+  formatPricingMoney,
   planInclusions,
   pricingTerms,
   type Plan,
+  type PricingCurrency,
 } from "@/content/pricing";
-import type { CurrencyCode } from "@/content/site";
 
 type PricingCardProps = {
   plan: Plan;
-  currency?: CurrencyCode;
+  currency?: PricingCurrency;
   annual?: boolean;
   showInclusions?: boolean;
 };
@@ -23,22 +23,22 @@ export function PricingCard({
   showInclusions = true,
 }: PricingCardProps) {
   const featured = plan.unit === "month" && plan.featured;
-  const annualRate = annual && plan.unit === "month";
-  const { symbol, locale } = currencyInfo[currency];
-  const formatter = new Intl.NumberFormat(locale, {
-    maximumFractionDigits: 2,
-  });
-
-  const monthlyBase = plan.unit === "month" ? plan.prices[currency] : 0;
-  const discountedMonthly =
-    Math.round(monthlyBase * (100 - pricingTerms.annualDiscountPercent)) / 100;
+  const annualTotalCents =
+    annual && plan.unit === "month"
+      ? Math.round(
+          plan.prices[currency] * 12 * (100 - pricingTerms.annualDiscountPercent),
+        )
+      : null;
 
   const priceLabel =
     plan.unit === "custom"
       ? plan.priceLabel
-      : `${symbol}${formatter.format(
-          annualRate ? discountedMonthly : plan.prices[currency],
-        )}`;
+      : formatPricingMoney(
+          annualTotalCents === null
+            ? plan.prices[currency]
+            : annualTotalCents / 1200,
+          currency,
+        );
 
   return (
     <article
@@ -68,17 +68,18 @@ export function PricingCard({
             )}
           </p>
 
-          {annualRate && (
+          {annualTotalCents !== null && (
             <p className="mt-1 text-sm tabular-nums text-base-content/75">
-              {symbol}
-              {formatter.format(discountedMonthly * 12)} billed annually
+              {formatPricingMoney(annualTotalCents / 100, currency, 2)} billed annually
             </p>
           )}
+
           {plan.unit === "month" && (
             <p className="mt-1 text-sm text-base-content/75">
               {plan.hours} hours per month · {plan.schedule}
             </p>
           )}
+
           {plan.unit === "hour" && (
             <p className="mt-1 text-sm text-base-content/75">
               {plan.minimumHours}-hour minimum
@@ -102,7 +103,7 @@ export function PricingCard({
             href={plan.unit === "custom" ? routes.contact : ctaLinks.trial.href}
             className={`btn w-full rounded-full ${featured ? "btn-primary" : "btn-outline"}`}
           >
-            {plan.unit === "custom" ? "Talk to sales" : ctaLinks.trial.label}
+            {plan.unit === "custom" ? plan.priceLabel : ctaLinks.trial.label}
           </Link>
         </div>
       </div>

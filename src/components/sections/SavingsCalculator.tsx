@@ -1,132 +1,129 @@
 "use client";
 
-import { useId, useState } from "react";
-import { currencyInfo, plans, savingsAssumptions } from "@/content/pricing";
-import { markets, type MarketCode } from "@/content/site";
+import { useState } from "react";
+import { InputField, SelectField } from "@/components/forms/fields";
+import {
+  currencyInfo,
+  formatPricingMoney,
+  plans,
+  pricingMarkets,
+  savingsAssumptions,
+  type PricingMarketCode,
+} from "@/content/pricing";
+import { markets } from "@/content/site";
 
 const hourlyPlan = plans[0];
 const weeksPerYear = 52;
 const monthsPerYear = 12;
 
-export function SavingsCalculator() {
-  const id = useId();
-  const [marketCode, setMarketCode] = useState<MarketCode>("US");
+export function SavingsCalculator({
+  includeNewZealand = false,
+}: {
+  includeNewZealand?: boolean;
+}) {
+  const availableMarkets = includeNewZealand ? pricingMarkets : markets;
+  const [marketCode, setMarketCode] = useState<PricingMarketCode>("US");
   const [weeklyHours, setWeeklyHours] = useState("10");
-  const [localRates, setLocalRates] = useState<Partial<Record<MarketCode, string>>>({});
+  const [localRates, setLocalRates] = useState<
+    Partial<Record<PricingMarketCode, string>>
+  >({});
 
-  const market = markets.find((item) => item.code === marketCode) ?? markets[0];
+  const market =
+    availableMarkets.find((item) => item.code === marketCode) ?? availableMarkets[0];
   const { currency } = market;
-  const { symbol, locale } = currencyInfo[currency];
-  const localRate = localRates[market.code] ?? String(
-    savingsAssumptions.localHourlyCost[market.code],
-  );
+  const { locale } = currencyInfo[currency];
+
+  const localRate =
+    localRates[market.code] ??
+    String(savingsAssumptions.localHourlyCost[market.code]);
   const serviceRate = hourlyPlan.prices[currency];
   const hours = Number(weeklyHours);
   const localHourlyCost = Number(localRate);
-
-  const valid =
-    weeklyHours.trim() !== "" &&
-    localRate.trim() !== "" &&
-    Number.isFinite(hours) &&
-    Number.isFinite(localHourlyCost) &&
-    hours > 0 &&
-    hours <= 168 &&
-    localHourlyCost > 0;
 
   const localAnnual = localHourlyCost * hours * weeksPerYear;
   const serviceAnnual = serviceRate * hours * weeksPerYear;
   const annualDifference = localAnnual - serviceAnnual;
   const monthlyDifference = annualDifference / monthsPerYear;
-  const percentDifference = valid ? Math.abs(annualDifference / localAnnual) * 100 : 0;
-  const serviceCostsMore = annualDifference < 0;
 
-  const currencyFormatter = new Intl.NumberFormat(locale, {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: 2,
-  });
+  const validHours = Number.isFinite(hours) && hours >= 0.25 && hours <= 168;
+  const validRate = Number.isFinite(localHourlyCost) && localHourlyCost >= 0.01;
+  const valid = validHours && validRate && Number.isFinite(localAnnual);
+  const serviceCostsMore = annualDifference < 0;
+  const percentDifference = valid ? (Math.abs(annualDifference) / localAnnual) * 100 : 0;
+
   const percentFormatter = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 1,
   });
 
   function money(amount: number) {
-    return `${symbol}${currencyFormatter.format(amount)}`;
+    return formatPricingMoney(amount, currency, 2);
   }
 
   return (
     <div className="grid gap-6 rounded-box border border-base-300 bg-base-100 p-5 sm:p-8 lg:grid-cols-2">
-      <fieldset className="grid content-start gap-4">
+      <fieldset className="grid min-w-0 content-start gap-4">
         <legend className="mb-4 font-display text-xl font-bold">Your workload</legend>
 
-        <div className="grid gap-2">
-          <label className="text-sm font-semibold" htmlFor={`${id}-market`}>
-            Country
-          </label>
-          <select
-            id={`${id}-market`}
-            className="select w-full"
-            value={marketCode}
-            onChange={(event) => {
-              const nextMarket = markets.find((item) => item.code === event.target.value);
+        <SelectField
+          label="Country"
+          value={market.code}
+          options={availableMarkets.map((item) => ({
+            value: item.code,
+            label: `${item.name} (${item.currency})`,
+          }))}
+          onChange={(event) => {
+            const nextMarket = availableMarkets.find(
+              (item) => item.code === event.target.value,
+            );
 
-              if (nextMarket) {
-                setMarketCode(nextMarket.code);
-              }
-            }}
-          >
-            {markets.map((item) => (
-              <option key={item.code} value={item.code}>
-                {item.name} ({item.currency})
-              </option>
-            ))}
-          </select>
-        </div>
+            if (nextMarket) {
+              setMarketCode(nextMarket.code);
+            }
+          }}
+        />
 
-        <div className="grid gap-2">
-          <label className="text-sm font-semibold" htmlFor={`${id}-hours`}>
-            Hours per week
-          </label>
-          <input
-            id={`${id}-hours`}
-            type="number"
-            min="0.25"
-            max="168"
-            step="0.25"
-            inputMode="decimal"
-            className="input w-full"
-            value={weeklyHours}
-            onChange={(event) => setWeeklyHours(event.target.value)}
-          />
-        </div>
+        <InputField
+          label="Hours per week"
+          type="number"
+          min="0.25"
+          max="168"
+          step="any"
+          inputMode="decimal"
+          value={weeklyHours}
+          error={validHours ? undefined : "Enter between 0.25 and 168 hours."}
+          onChange={(event) => setWeeklyHours(event.target.value)}
+        />
 
-        <div className="grid gap-2">
-          <label className="text-sm font-semibold" htmlFor={`${id}-rate`}>
-            Local hourly cost ({currency})
-          </label>
-          <input
-            id={`${id}-rate`}
-            type="number"
-            min="0.01"
-            step="0.01"
-            inputMode="decimal"
-            className="input w-full"
-            value={localRate}
-            onChange={(event) => {
-              const value = event.target.value;
-              setLocalRates((rates) => ({ ...rates, [market.code]: value }));
-            }}
-          />
-        </div>
+        <InputField
+          label={`Local hourly cost (${currency})`}
+          type="number"
+          min="0.01"
+          step="any"
+          inputMode="decimal"
+          value={localRate}
+          error={
+            !validRate
+              ? "Enter a local hourly cost of at least 0.01."
+              : validHours && !Number.isFinite(localAnnual)
+                ? "Enter a smaller hourly cost."
+                : undefined
+          }
+          onChange={(event) => {
+            const value = event.target.value;
+            setLocalRates((rates) => ({ ...rates, [market.code]: value }));
+          }}
+        />
       </fieldset>
 
-      <div className="rounded-box bg-base-200 p-5 sm:p-6">
-        <p className="font-display text-xl font-bold">Estimated difference</p>
+      <div className="min-w-0 rounded-box bg-base-200 p-5 sm:p-6">
+        <h3 className="font-display text-xl font-bold">Estimated difference</h3>
         <p className="mt-2 text-sm text-base-content/75">
           Sample service rate of {money(serviceRate)} per hour ({currency}).
         </p>
 
-        <div className="mt-5" aria-live="polite">
+        <div className="mt-5" aria-live="polite" aria-atomic="true">
           {valid ? (
-            <dl className="grid gap-4 tabular-nums sm:grid-cols-2">
+            <dl className="grid gap-4 wrap-anywhere tabular-nums sm:grid-cols-2">
               <div>
                 <dt className="text-sm text-base-content/80">
                   {serviceCostsMore ? "Extra monthly cost" : "Monthly savings"}
@@ -152,17 +149,15 @@ export function SavingsCalculator() {
               </div>
             </dl>
           ) : (
-            <p className="text-sm">
-              Enter more than 0 and up to 168 hours per week and a local hourly cost above 0.
-            </p>
+            <p className="text-sm">Enter valid hours and a local rate to see the estimate.</p>
           )}
         </div>
 
         <p className="mt-5 border-t border-base-300 pt-4 text-sm leading-relaxed text-base-content/75">
-          {savingsAssumptions.disclaimer}. The estimate uses {weeksPerYear} weeks
-          per year and averages the result across {monthsPerYear} months.
+          {savingsAssumptions.disclaimer}. We use {weeksPerYear} weeks per year
+          and average the yearly difference over {monthsPerYear} months.
           Pay-As-You-Go engagements have a {hourlyPlan.minimumHours}-hour minimum.
-          The calculation uses the entered hours directly and excludes taxes and add-ons.
+          This comparison uses your entered hours and excludes taxes and add-ons.
         </p>
       </div>
     </div>

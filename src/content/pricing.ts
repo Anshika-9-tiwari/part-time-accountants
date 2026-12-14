@@ -1,6 +1,9 @@
-import { site, type CurrencyCode, type MarketCode } from "./site";
+import { markets, site, type CurrencyCode, type MarketCode } from "./site";
 
-type Prices = Readonly<Record<CurrencyCode, number>>;
+export type PricingCurrency = CurrencyCode | "NZD";
+export type PricingMarketCode = MarketCode | "NZ";
+
+type Prices = Readonly<Record<PricingCurrency, number>>;
 
 type HourlyPlan = {
   id: "payg";
@@ -39,7 +42,29 @@ export const currencyInfo = {
   AUD: { symbol: "A$", locale: "en-AU" },
   CAD: { symbol: "C$", locale: "en-CA" },
   NZD: { symbol: "NZ$", locale: "en-NZ" },
-} as const satisfies Record<CurrencyCode, { symbol: string; locale: string }>;
+} as const satisfies Record<PricingCurrency, { symbol: string; locale: string }>;
+
+export const pricingMarkets = [
+  ...markets,
+  { code: "NZ", name: "New Zealand", currency: "NZD" },
+] as const satisfies readonly {
+  code: PricingMarketCode;
+  name: string;
+  currency: PricingCurrency;
+}[];
+
+export function formatPricingMoney(
+  amount: number,
+  currency: PricingCurrency,
+  minimumFractionDigits = 0,
+) {
+  const { symbol, locale } = currencyInfo[currency];
+
+  return `${symbol}${new Intl.NumberFormat(locale, {
+    minimumFractionDigits,
+    maximumFractionDigits: 2,
+  }).format(amount)}`;
+}
 
 export const plans = [
   {
@@ -47,7 +72,7 @@ export const plans = [
     name: "Pay-As-You-Go",
     unit: "hour",
     minimumHours: 10,
-    prices: { USD: 18, GBP: 14, AUD: 27, CAD: 25, NZD: 30 }, // TODO: replace with real value
+    prices: { USD: 18, GBP: 14, AUD: 27, CAD: 25, NZD: 31 }, // TODO: replace with real values
     description:
       "Use a defined block of hours for a reconciliation backlog, a reporting project, or temporary cover.",
   },
@@ -57,7 +82,7 @@ export const plans = [
     unit: "month",
     hours: 40,
     schedule: "About 2 hours per business day",
-    prices: { USD: 549, GBP: 439, AUD: 829, CAD: 749, NZD: 849 }, // TODO: replace with real value
+    prices: { USD: 549, GBP: 439, AUD: 829, CAD: 749, NZD: 949 }, // TODO: replace with real values
     description:
       "Keep a recurring bookkeeping checklist moving when your workload fits a short daily shift.",
   },
@@ -67,7 +92,7 @@ export const plans = [
     unit: "month",
     hours: 80,
     schedule: "About 4 hours per business day",
-    prices: { USD: 999, GBP: 799, AUD: 1499, CAD: 1369, NZD: 1699 }, // TODO: replace with real value
+    prices: { USD: 999, GBP: 799, AUD: 1499, CAD: 1369, NZD: 1719 }, // TODO: replace with real values
     description:
       "Cover regular bookkeeping and add time for payables, receivables, or month-end reporting.",
     featured: true,
@@ -78,7 +103,7 @@ export const plans = [
     unit: "month",
     hours: 160,
     schedule: "Full-time coverage",
-    prices: { USD: 1799, GBP: 1429, AUD: 2699, CAD: 2449, NZD: 2999 }, // TODO: replace with real value
+    prices: { USD: 1799, GBP: 1429, AUD: 2699, CAD: 2449, NZD: 3099 }, // TODO: replace with real values
     description:
       "Give one accountant a consistent workload across daily processing, reconciliations, and close support.",
   },
@@ -147,7 +172,7 @@ export const savingsAssumptions = {
     UK: 24, // TODO: replace with real value
     AU: 48, // TODO: replace with real value
     CA: 40, // TODO: replace with real value
-    NZ: 45, // TODO: replace with real value
-  } satisfies Record<MarketCode, number>,
+    NZ: 52, // TODO: replace with real value
+  } satisfies Record<PricingMarketCode, number>,
   disclaimer: "Estimates for illustration only",
 } as const;
