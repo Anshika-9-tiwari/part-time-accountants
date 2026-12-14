@@ -1,5 +1,5 @@
-export type MarketCode = "US" | "UK" | "AU" | "CA" ;
-export type CurrencyCode = "USD" | "GBP" | "AUD" | "CAD" ;
+export type MarketCode = "US" | "UK" | "AU" | "CA" | "NZ";
+export type CurrencyCode = "USD" | "GBP" | "AUD" | "CAD" | "NZD";
 export type SocialPlatform =
   | "linkedin"
   | "facebook"
@@ -42,18 +42,18 @@ export const markets: readonly Market[] = [
       "T2 and T1 workpapers for your review.",
     ],
   },
-  // {
-  //   code: "NZ",
-  //   name: "New Zealand",
-  //   currency: "NZD",
-  //   timeZones: "Client's New Zealand time zone",
-  //   phone: "+1 276 555 0199", // TODO: replace
-  //   knowledge: [
-  //     "GST/HST and PST/QST return preparation support.",
-  //     "Payroll remittance schedules and T4 and T4A preparation support.",
-  //     "T2 and T1 workpapers for your review.",
-  //   ],
-  // },
+  {
+    code: "NZ",
+    name: "New Zealand",
+    currency: "NZD",
+    timeZones: "Client's New Zealand time zone",
+    phone: "+1 276 555 0199", // TODO: replace
+    knowledge: [
+      "GST/HST and PST/QST return preparation support.",
+      "Payroll remittance schedules and T4 and T4A preparation support.",
+      "T2 and T1 workpapers for your review.",
+    ],
+  },
   {
     code: "UK",
     name: "UK",
